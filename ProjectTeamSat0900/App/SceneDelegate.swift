@@ -1,4 +1,5 @@
 import UIKit
+import SwiftUI
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
@@ -11,10 +12,10 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     ) {
         guard let windowScene = (scene as? UIWindowScene) else { return }
 
+        // SwiftUI ContentView를 UIHostingController로 감싸서 루트로 설정
+        let contentView = ContentView()
         window = UIWindow(windowScene: windowScene)
-        let homeVC = HomeViewController()
-        let navigationController = UINavigationController(rootViewController: homeVC)
-        window?.rootViewController = navigationController
+        window?.rootViewController = UIHostingController(rootView: contentView)
         window?.makeKeyAndVisible()
     }
 }
